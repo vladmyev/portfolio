@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151618">
+  <title>Ключ на 19 — ремонт и ТО автомобилей в Казани</title>
+  <meta name="description" content="Автосервис «Ключ на 19» в Казани: ремонт и ТО с гарантией 12 месяцев. Бесплатная диагностика ходовой при записи с сайта. ул. Автодорожная, 18.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ключ на 19 — автосервис в Казани с гарантией 1 год">
+  <meta property="og:description" content="Ремонт и ТО без навязывания работ. Бесплатная диагностика ходовой при записи с сайта, точная смета до ремонта и фотоотчёт.">
+  <meta property="og:site_name" content="Ключ на 19">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23ffae38'/%3E%3Cpath d='M34 13a9 9 0 0 1-11 12L14 35a3 3 0 0 1-4-4l10-9a9 9 0 0 1 12-11l-6 6 4 4z' fill='none' stroke='%23151618' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #151618;
+      --deep: #111214;
+      --panel: #1c1d20;
+      --line: #333438;
+      --text: #f7f6f3;
+      --muted: #b6b6bb;
+      --accent: #ffae38;
+      --accent-light: #ffc36c;
+      --ink: #20170c;
+      --radius: 18px;
+      --cookie-space: 0px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 500 1rem/1.6 Manrope, Arial, sans-serif;
+      padding-bottom: var(--cookie-space);
+      overflow-wrap: break-word;
+    }
+    ::selection { color: var(--ink); background: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .64; }
+    img { display: block; width: 100%; }
+    h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+    [hidden] { display: none !important; }
+    .container { width: min(1200px, calc(100% - 2 * clamp(16px, 5vw, 64px))); margin-inline: auto; }
+    .icon { display: inline-block; width: 22px; height: 22px; flex: none; vertical-align: middle; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .skip { position: fixed; z-index: 10; top: 12px; left: 12px; transform: translateY(-170%); }
+    .skip:focus { transform: none; }
+    .section { padding-block: clamp(60px, 8vw, 108px); }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 21px; height: 2px; background: currentColor; flex: none; }
+    h2 {
+      font-size: clamp(2rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.09;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+    .heading { display: grid; gap: 12px; }
+    .heading p:last-child:not(.eyebrow) { color: var(--muted); max-width: 53ch; }
+    .section-head { margin-bottom: clamp(24px, 4vw, 40px); }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: .9rem;
+      line-height: 1.35;
+      font-weight: 800;
+      text-align: center;
+      transition: background .2s, border-color .2s, color .2s, transform .2s;
+    }
+    .button .icon { width: 17px; height: 17px; }
+    .button:active:not(:disabled) { transform: translateY(1px); }
+    .primary { background: var(--accent); color: var(--ink); }
+    .primary:hover:not(:disabled) { background: var(--accent-light); }
+    .secondary { color: var(--text); background: #1b1c1ee6; border-color: #57585d; }
+    .secondary:hover { background: #2a2b2e; border-color: #85868a; }
+    .text-link { color: var(--accent-light); text-decoration: underline; text-underline-offset: .22em; }
+    .text-link:hover { color: #ffda9f; }
+
+    .site-header { background: var(--deep); border-bottom: 1px solid #ffffff13; }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 80px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; font-size: 1.14rem; font-weight: 800; letter-spacing: -.045em; line-height: 1.12; }
+    .brand-mark {
+      width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+      background: var(--accent); color: var(--ink); border-radius: 10px;
+    }
+    .brand-mark .icon { width: 24px; height: 24px; }
+    .nav { display: flex; gap: clamp(18px, 3vw, 38px); font-size: .86rem; color: var(--muted); font-weight: 700; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav a:hover, .header-phone:hover { color: var(--accent); }
+    .header-contact { display: grid; justify-items: end; align-content: center; }
+    .header-phone { display: flex; align-items: center; gap: 8px; min-height: 35px; font-size: 1rem; font-weight: 800; white-space: nowrap; }
+    .header-phone .icon { color: var(--accent); width: 15px; height: 15px; }
+    .hours { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: .72rem; }
+    .hours::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: #17181a; border-bottom: 1px solid var(--line); }
+    .hero-media { position: absolute; z-index: -2; inset: 0 0 0 23%; }
+    .hero-media img { height: 100%; object-fit: cover; object-position: 54% 54%; filter: saturate(.55) brightness(.83); }
+    .hero::after {
+      position: absolute; z-index: -1; content: ""; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, #17181a 7%, #17181a 23%, #17181ae8 36%, #17181a4d 65%, #17181a05 100%),
+        linear-gradient(0deg, #17181a 0%, transparent 28%);
+    }
+    .hero-inner { position: relative; display: flex; align-items: center; min-height: 616px; padding-block: clamp(58px, 7vw, 96px); }
+    .hero-content { width: min(100%, 690px); }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 10px; margin-bottom: 22px;
+      border-radius: 5px; border: 1px solid #ffae3850; color: var(--accent-light);
+      background: #2b2119; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .11em;
+    }
+    .hero-kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+    h1 {
+      font-size: clamp(2.05rem, 5.3vw, 4.45rem);
+      font-weight: 800; line-height: 1.035; letter-spacing: -.062em;
+    }
+    h1 .lead { display: block; max-width: 11.5ch; }
+    h1 .accent { color: var(--accent); }
+    h1 .plain { display: block; margin-top: 11px; font-size: .49em; letter-spacing: -.035em; line-height: 1.24; }
+    .hero-copy { max-width: 43ch; margin-top: 22px; color: #e0dfe0; font-size: clamp(.97rem, 1.4vw, 1.08rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .hero-actions .button { min-height: 54px; }
+    .hero-location {
+      position: absolute; right: 0; bottom: 24px; display: flex; align-items: center; gap: 8px;
+      color: #e8e7e5; background: #141517df; border: 1px solid #ffffff2b; border-radius: 7px;
+      padding: 8px 12px; font-size: .75rem; min-height: 44px;
+    }
+    .hero-location .icon { color: var(--accent); width: 16px; height: 16px; }
+    .hero-location:hover { border-color: var(--accent); }
+
+    .trust { padding-block: 24px; border-bottom: 1px solid var(--line); background: var(--deep); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .trust-card { display: grid; align-content: start; gap: 5px; padding: clamp(13px, 2.2vw, 23px); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .trust-card .icon { color: var(--accent); width: 20px; height: 20px; margin-bottom: 5px; }
+    .trust-card strong { font-size: clamp(1rem, 2.1vw, 1.55rem); line-height: 1.16; letter-spacing: -.035em; }
+    .trust-card p { color: var(--muted); font-size: .82rem; line-height: 1.4; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .service {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 11px; padding: clamp(18px, 2.5vw, 28px);
+      border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, #212225 0%, #1b1c1e 72%);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .service:hover { border-color: #82613c; box-shadow: 0 12px 32px #0002; }
+    .service-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 9px; color: var(--accent); background: #ffae3813; border: 1px solid #ffae3827; margin-bottom: 4px; }
+    .service h3 { font-size: 1.22rem; line-height: 1.27; font-weight: 800; letter-spacing: -.025em; }
+    .service p { color: var(--muted); font-size: .9rem; padding-bottom: 7px; }
+    .service-bottom { width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+    .price { white-space: nowrap; color: var(--accent-light); font-size: clamp(1rem, 1.8vw, 1.24rem); font-weight: 800; letter-spacing: -.025em; }
+    .small-button { min-height: 44px; padding: 8px 11px; border-color: #665036; color: var(--accent-light); font-size: .79rem; }
+    .small-button:hover { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+    .small-button .icon { width: 14px; height: 14px; }
+
+    .process { background: var(--deep); border-block: 1px solid var(--line); }
+    .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .step { padding: 17px 0 0; border-top: 1px solid #ffae3866; }
+    .step-number { display: block; color: var(--accent); font-size: .83rem; font-weight: 800; letter-spacing: .12em; margin-bottom: 13px; }
+    .step h3 { font-size: 1.1rem; line-height: 1.34; font-weight: 800; margin-bottom: 7px; }
+    .step p { color: var(--muted); font-size: .88rem; max-width: 29ch; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .review { display: flex; flex-direction: column; gap: 15px; padding: clamp(18px, 2.5vw, 28px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+    .review > .icon { color: var(--accent); width: 23px; height: 23px; }
+    .review blockquote { font-size: .96rem; color: #e8e7e6; }
+    .review figcaption { margin-top: auto; border-top: 1px solid var(--line); padding-top: 15px; display: flex; gap: 11px; align-items: center; }
+    .initials { display: grid; place-items: center; width: 39px; height: 39px; flex: none; border-radius: 50%; background: #32271c; color: var(--accent-light); font-size: .78rem; font-weight: 800; }
+    .review strong, .review small { display: block; }
+    .review strong { font-size: .88rem; }
+    .review small { color: var(--muted); font-size: .77rem; }
+
+    .faq { background: var(--deep); border-block: 1px solid var(--line); }
+    .faq-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr); gap: clamp(26px, 6vw, 80px); align-items: start; }
+    .accordion { display: grid; gap: 9px; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    details[open] { border-color: #725538; }
+    summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      cursor: pointer; min-height: 63px; padding: 13px 17px; list-style: none; font-weight: 800; line-height: 1.4; border-radius: 11px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .icon { color: var(--accent); width: 19px; height: 19px; transition: transform .2s; }
+    details[open] summary .icon { transform: rotate(45deg); }
+    details p { padding: 0 17px 17px; color: var(--muted); font-size: .9rem; max-width: 64ch; }
+
+    .booking { background: radial-gradient(ellipse at 0% 100%, #32251b 0%, transparent 52%), var(--bg); }
+    .booking-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 7vw, 100px); align-items: start; }
+    .contact-list { display: grid; gap: 14px; margin-top: 28px; list-style: none; padding: 0; }
+    .contact-item { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+    .contact-item > .icon { color: var(--accent); width: 19px; height: 19px; }
+    .contact-item a:hover { color: var(--accent-light); }
+    .contact-item span { display: block; color: var(--muted); font-size: .78rem; }
+    .contact-item strong { font-size: .96rem; }
+    .telegram { margin-top: 21px; }
+    .form-card { min-width: 0; padding: clamp(18px, 4vw, 35px); border: 1px solid #49403a; border-radius: var(--radius); background: #1c1d20; box-shadow: 0 18px 64px #0003; }
+    .form-card h3 { font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; margin-bottom: 16px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { display: grid; gap: 5px; font-size: .82rem; font-weight: 800; }
+    .field.full { grid-column: 1 / -1; }
+    .field input {
+      width: 100%; min-width: 0; min-height: 49px; padding: 9px 12px; border: 1px solid #4b4c50;
+      border-radius: 8px; background: #141517; color: var(--text); font-size: 1rem; font-weight: 600;
+      transition: border-color .2s;
+    }
+    .field input::placeholder { color: #94949c; }
+    .field input:focus { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 0; }
+    .consent { display: flex; align-items: flex-start; gap: 10px; margin-block: 14px; font-size: .79rem; color: var(--muted); }
+    .consent input { width: 19px; height: 19px; margin: 10px 0 0 1px; flex: none; accent-color: var(--accent); cursor: pointer; }
+    .consent label { display: inline-block; min-height: 38px; padding-block: 8px; cursor: pointer; }
+    .policy-trigger { color: var(--accent-light); padding: 0; background: none; border: none; text-decoration: underline; text-underline-offset: .22em; font-size: inherit; text-align: left; }
+    .policy-trigger:hover { color: #ffda9f; }
+    .submit { width: 100%; }
+    .chosen { margin: -4px 0 15px; font-size: .82rem; color: var(--accent-light); }
+    .status { margin-top: 13px; border: 1px solid #49634d; background: #25352a; color: #def6df; padding: 11px 13px; border-radius: 8px; font-size: .88rem; }
+    .status.error { border-color: #8b5652; background: #3b2525; color: #ffd8d3; }
+    .status.demo { border-color: #726040; background: #352b1d; color: #ffebcc; }
+    .status small { display: block; margin-top: 4px; font-size: .79rem; }
+
+    .site-footer { background: var(--deep); border-top: 1px solid var(--line); color: var(--muted); padding-block: 25px; font-size: .76rem; }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
+    .site-footer .brand { color: var(--text); font-size: .95rem; }
+    .site-footer .brand-mark { width: 35px; height: 35px; border-radius: 8px; }
+    .site-footer .brand-mark .icon { width: 20px; height: 20px; }
+    .requisites { line-height: 1.55; }
+    .site-footer .policy-trigger { min-height: 44px; }
+
+    .cookie {
+      position: fixed; z-index: 5; bottom: max(14px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right));
+      width: max-content; max-width: min(440px, calc(100% - 28px)); display: flex; align-items: center; gap: 12px;
+      padding: 12px; border: 1px solid #54504a; border-radius: 12px; background: #212225; box-shadow: 0 10px 35px #0007;
+    }
+    .cookie > .icon { color: var(--accent); width: 19px; height: 19px; }
+    .cookie p { color: var(--muted); font-size: .74rem; line-height: 1.4; }
+    .cookie strong { display: block; color: var(--text); font-size: .84rem; margin-bottom: 3px; }
+    .cookie .button { min-height: 44px; padding-inline: 12px; flex: none; font-size: .8rem; }
+
+    dialog {
+      width: min(620px, calc(100% - 28px)); max-height: min(80vh, 720px); max-height: min(80dvh, 720px);
+      padding: clamp(18px, 4vw, 32px); border-radius: var(--radius); border: 1px solid #56575a;
+      background: var(--panel); color: var(--text); box-shadow: 0 20px 80px #0009;
+    }
+    dialog::backdrop { background: #000b; backdrop-filter: blur(4px); }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .dialog-head h2 { font-size: clamp(1.32rem, 4vw, 2rem); line-height: 1.17; letter-spacing: -.035em; }
+    .icon-button { background: #27282b; color: var(--text); border: 1px solid #54555a; width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+    .icon-button:hover { color: var(--accent); }
+    .policy-copy { display: grid; gap: 12px; font-size: .9rem; color: #d0cfd1; }
+
+    @media (max-width: 940px) {
+      .nav { gap: 18px; }
+      .hero-inner { min-height: 550px; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 740px) {
+      .nav { display: none; }
+      .header-row { min-height: 71px; gap: 10px; }
+      .hero-inner { min-height: 0; padding-block: 65px 50px; }
+      .hero-media { inset: 0 0 auto 8%; height: 86%; }
+      .hero-media img { object-position: 62% 45%; }
+      .hero::after { background: linear-gradient(90deg, #17181af5 0%, #17181abf 51%, #17181a52 100%), linear-gradient(0deg, #17181a 12%, transparent 80%); }
+      .hero-location { display: none; }
+      .trust-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reviews-grid, .faq-layout, .booking-grid { grid-template-columns: 1fr; }
+      .heading { gap: 9px; }
+    }
+    @media (max-width: 480px) {
+      .brand { font-size: .94rem; gap: 7px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 8px; }
+      .brand-mark .icon { width: 20px; height: 20px; }
+      .header-phone { font-size: .86rem; min-height: 44px; gap: 5px; }
+      .header-phone .icon { display: none; }
+      .header-contact { padding-bottom: 6px; }
+      .hours { font-size: .625rem; }
+      .hero-inner { padding-block: 49px 37px; }
+      .hero-kicker { margin-bottom: 17px; }
+      h1 .plain { font-size: .59em; }
+      .hero-copy { margin-top: 17px; }
+      .hero-actions { display: grid; margin-top: 21px; }
+      .hero-actions .button { width: 100%; }
+      .trust { padding-block: 17px; }
+      .trust-grid, .reviews-grid { gap: 9px; }
+      .services-grid, .fields { grid-template-columns: 1fr; }
+      .cookie { gap: 9px; }
+      .cookie > .icon { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.8 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a5.7 5.7 0 0 1-7.5 7.5l-7.3 7.3a2.1 2.1 0 0 1-3-3l7.3-7.3A5.7 5.7 0 0 1 18 3.2z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.7v3a2 2 0 0 1-2.2 2 17 17 0 0 1-7.4-2.6 18 18 0 0 1-5.5-5.5 17 17 0 0 1-2.6-7.5A2 2 0 0 1 5.3 4h3a2 2 0 0 1 2 1.7l.6 2.7a2 2 0 0 1-.5 2.1l-1.3 1.3a14 14 0 0 0 5.1 5.1l1.3-1.3a2 2 0 0 1 2.1-.5l2.7.6a2 2 0 0 1 1.7 2z" transform="translate(-.5 -.5)"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 10 2-5h10l2 5M5 10h14a2 2 0 0 1 2 2v5H3v-5a2 2 0 0 1 2-2Zm0 7v3m14-3v3M7 13.5h1m8 0h1"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zm0 9h6m-6 4h6"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-3 2 5 2-2h3"/></symbol>
+      <symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 3c3.2 4.5 6 7.6 6 11.4a6 6 0 1 1-12 0C6 10.6 8.8 7.5 12 3zM9 15a3 3 0 0 0 3 3"/></symbol>
+      <symbol id="i-spring" viewBox="0 0 24 24"><path d="M8 3h8m-4 0v3m0 12v3m-4 0h8M7 7h10l-10 4h10l-10 4h10l-4 2"/></symbol>
+      <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v.1m6 5.9h.1M12 18v.1M6 12h.1"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+      <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 7 1.6 3.4 3.6.6-2.6 2.6.6 3.4-3.2-1.6-3.2 1.6.6-3.4L6.8 11l3.6-.6z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11H5c0-3 1.5-5 4-6m1 6v7H4v-5m16-2h-5c0-3 1.5-5 4-6m1 6v7h-6v-5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 3-7 18-4-8-8-4 19-6ZM11 13l5-5"/></symbol>
+      <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 1 1 11 3.1a4 4 0 0 0 5 5 4 4 0 0 0 4.9 4.9Z"/><path d="M8 10h.01m2 6h.01m5-3h.01m1 4h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip button primary" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="Ключ на 19 — на главную">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+        <span>Ключ на 19</span>
+      </a>
+      <nav class="nav" aria-label="Навигация по странице">
+        <a href="#prices">Услуги и цены</a>
+        <a href="#process">Как работаем</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div class="header-contact">
+        <a class="header-phone" href="tel:+78432004510"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (843) 200-45-10</a>
+        <span class="hours">Ежедневно 09:00–21:00</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1440&amp;q=85"
+          srcset="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=720&amp;q=80 720w, https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1440&amp;q=85 1440w, https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=2000&amp;q=84 2000w"
+          sizes="(max-width: 740px) 92vw, 77vw" width="1440" height="960" alt="" fetchpriority="high">
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-kicker">Автосервис в Казани</p>
+          <h1 id="hero-title"><span class="lead">Ремонт и ТО автомобилей</span> <span class="accent">с гарантией 1 год</span> <span class="plain">— без навязывания лишних работ</span></h1>
+          <p class="hero-copy">Бесплатная диагностика ходовой при записи с сайта. Назовём точную цену до начала ремонта.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#booking" data-service="">Записаться на диагностику <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="button secondary" href="#prices">Смотреть цены <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+        </div>
+        <a class="hero-location" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ул. Автодорожная, 18</a>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Опыт и условия обслуживания">
+      <div class="container trust-grid">
+        <div class="trust-card"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><strong>11 лет</strong><p>опыта ремонта и ТО</p></div>
+        <div class="trust-card"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg><strong>4 200+</strong><p>обслуженных авто</p></div>
+        <div class="trust-card"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><strong>12 месяцев</strong><p>гарантии по заказ-наряду</p></div>
+        <div class="trust-card"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><strong>Честная смета</strong><p>до старта работ</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="heading section-head">
+          <p class="eyebrow">Услуги и цены</p>
+          <h2 id="prices-title">Прайс на ремонт и ТО</h2>
+          <p>В прайсе — стоимость работ. Запчасти считаем отдельно. Итоговую сумму согласуем после осмотра.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"/></svg></span>
+            <h3>Компьютерная диагностика</h3>
+            <p>Считываем ошибки и проверяем параметры датчиков, чтобы найти причину неисправности.</p>
+            <div class="service-bottom"><span class="price">от 1 200 ₽</span><a class="button small-button" href="#booking" data-service="Компьютерная диагностика" aria-label="Записаться на компьютерную диагностику">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-oil"/></svg></span>
+            <h3>Замена масла и фильтров</h3>
+            <p>Подбираем масло по допуску производителя и меняем фильтры по регламенту.</p>
+            <div class="service-bottom"><span class="price">от 900 ₽</span><a class="button small-button" href="#booking" data-service="Замена масла и фильтров" aria-label="Записаться на замену масла и фильтров">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-spring"/></svg></span>
+            <h3>Ремонт ходовой</h3>
+            <p>Находим причину стуков и люфтов. Меняем только детали, которые действительно изношены.</p>
+            <div class="service-bottom"><span class="price">от 1 800 ₽</span><a class="button small-button" href="#booking" data-service="Ремонт ходовой" aria-label="Записаться на ремонт ходовой">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-disc"/></svg></span>
+            <h3>Замена тормозных колодок и дисков</h3>
+            <p>Измеряем износ, проверяем суппорты и меняем колодки или диски по результатам осмотра.</p>
+            <div class="service-bottom"><span class="price">от 1 500 ₽</span><a class="button small-button" href="#booking" data-service="Замена тормозных колодок и дисков" aria-label="Записаться на замену тормозных колодок и дисков">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <h3>Сход-развал 3D</h3>
+            <p>Проверяем углы установки колёс на стенде. После регулировки выдаём распечатку замеров.</p>
+            <div class="service-bottom"><span class="price">от 2 500 ₽</span><a class="button small-button" href="#booking" data-service="Сход-развал 3D" aria-label="Записаться на сход-развал">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="service">
+            <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-tire"/></svg></span>
+            <h3>Шиномонтаж</h3>
+            <p>Меняем шины и балансируем колёса. Затягиваем крепёж динамометрическим ключом.</p>
+            <div class="service-bottom"><span class="price">от 1 800 ₽</span><a class="button small-button" href="#booking" data-service="Шиномонтаж" aria-label="Записаться на шиномонтаж">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="heading section-head"><p class="eyebrow">Порядок работ</p><h2 id="process-title">Как мы работаем</h2></div>
+        <ol class="steps">
+          <li class="step"><span class="step-number" aria-hidden="true">01</span><h3>Заявка</h3><p>Уточняем марку авто и причину обращения. Подбираем удобное время визита.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">02</span><h3>Осмотр и точная смета</h3><p>Бесплатно проверяем ходовую при записи с сайта. Фиксируем список работ и цену до ремонта.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">03</span><h3>Ремонт с фотоотчётом</h3><p>Выполняем согласованные работы и отправляем фото в мессенджер.</p></li>
+          <li class="step"><span class="step-number" aria-hidden="true">04</span><h3>Выдача и гарантия</h3><p>Возвращаем автомобиль и выдаём заказ-наряд с гарантией на работы на 12 месяцев.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="heading section-head">
+          <p class="eyebrow">Отзывы</p>
+          <h2 id="reviews-title">Что говорят клиенты</h2>
+          <p>Ниже — примеры отзывов. Имена и истории вымышлены.</p>
+        </div>
+        <div class="reviews-grid">
+          <figure class="review">
+            <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>
+            <blockquote>На мелких кочках спереди стучало. На подъёмнике показали люфт стойки стабилизатора. Поменяли её, стук ушёл. Заплатил столько, сколько назвали после осмотра.</blockquote>
+            <figcaption><span class="initials" aria-hidden="true">ТР</span><div><strong>Тимур Р.</strong><small>Киа Рио · ремонт ходовой</small></div></figcaption>
+          </figure>
+          <figure class="review">
+            <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>
+            <blockquote>Привезла своё масло и фильтр. Мастер сверил допуск и сразу предупредил, что примерно через тысячу километров пора посмотреть колодки. В смету их не добавляли.</blockquote>
+            <figcaption><span class="initials" aria-hidden="true">АМ</span><div><strong>Анна М.</strong><small>Шкода Октавия · замена масла и фильтра</small></div></figcaption>
+          </figure>
+          <figure class="review">
+            <svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>
+            <blockquote>После замены рулевой тяги машину тянуло вправо. Сделали сход-развал, дали лист с цифрами до и после. По дороге домой руль стоял ровно.</blockquote>
+            <figcaption><span class="initials" aria-hidden="true">ИС</span><div><strong>Ильдар С.</strong><small>Тойота Королла · сход-развал 3D</small></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="heading">
+          <p class="eyebrow">Перед визитом</p>
+          <h2 id="faq-title">Частые вопросы</h2>
+          <p>Не нашли свой ответ? Позвоните: <a class="text-link" href="tel:+78432004510">+7 (843) 200-45-10</a>.</p>
+        </div>
+        <div class="accordion">
+          <details name="faq">
+            <summary>Можно ли приехать со своими запчастями?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Да. Скажите об этом при записи. Перед установкой проверим, подходят ли детали к вашему автомобилю. Гарантия сервиса распространяется на выполненные работы, а не на привезённые детали.</p>
+          </details>
+          <details name="faq">
+            <summary>Вырастет ли цена в процессе ремонта?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Цена согласованных работ не меняется. Если после разборки обнаружим дополнительную неисправность, покажем её и отдельно обсудим стоимость. Без вашего согласия ничего не добавим.</p>
+          </details>
+          <details name="faq">
+            <summary>Сколько времени занимает диагностика?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Осмотр ходовой обычно занимает 30–45 минут. Если нужно искать плавающую неисправность или делать дополнительные замеры, заранее предупредим, что потребуется больше времени.</p>
+          </details>
+          <details name="faq">
+            <summary>Даёте ли официальную гарантию?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Да. Гарантия на выполненные работы — 12 месяцев. Перечень работ и условия гарантии указываем в заказ-наряде, который выдаём вместе с автомобилем.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="contact" aria-labelledby="contact-title">
+      <div class="container booking-grid">
+        <div>
+          <div class="heading">
+            <p class="eyebrow">Запись и контакты</p>
+            <h2 id="contact-title">Приезжайте на диагностику</h2>
+            <p>Оставьте номер: уточним, что проверить, и предложим время визита.</p>
+          </div>
+          <ul class="contact-list">
+            <li class="contact-item"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><span>Адрес · открыть на карте</span><a href="https://yandex.ru/maps/?text=%D0%B3.%20%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C%20%D1%83%D0%BB.%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%B0%D1%8F%2C%2018" target="_blank" rel="noopener"><strong>г. Казань, ул. Автодорожная, 18</strong></a></div></li>
+            <li class="contact-item"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><div><span>Телефон</span><a href="tel:+78432004510"><strong>+7 (843) 200-45-10</strong></a></div></li>
+            <li class="contact-item"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><span>График работы</span><strong>Ежедневно 09:00–21:00</strong></div></li>
+          </ul>
+          <a class="button secondary telegram" href="https://t.me/+78432004510" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Написать в Телеграм</a>
+        </div>
+
+        <div class="form-card" id="booking">
+          <h3 id="booking-title">Записаться на диагностику</h3>
+          <p class="chosen" id="chosen-service" hidden></p>
+          <!-- Для приёма заявок укажите в data-endpoint адрес HTTPS-обработчика.
+               Форма отправляет JSON; обработчик должен возвращать 2xx только после сохранения заявки. -->
+          <form id="booking-form" method="post" data-endpoint="" aria-labelledby="booking-title">
+            <div class="fields">
+              <label class="field">Имя<input type="text" name="name" autocomplete="given-name" maxlength="70" placeholder="Как к вам обращаться" required></label>
+              <label class="field">Телефон<input type="tel" name="phone" id="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
+              <label class="field full">Марка авто<input type="text" name="car" maxlength="90" placeholder="Например, Лада Веста" required></label>
+            </div>
+            <input type="hidden" name="service" value="">
+            <div class="consent">
+              <input type="checkbox" name="consent" id="consent" value="yes" required aria-describedby="consent-policy">
+              <div>
+                <label for="consent">Я согласен на обработку персональных данных</label><br>
+                <button class="policy-trigger" type="button" data-policy id="consent-policy">Политика конфиденциальности</button>
+              </div>
+            </div>
+            <button type="submit" class="button primary submit" disabled>Отправить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <div role="status" aria-live="polite" aria-atomic="true" id="form-feedback">
+              <div class="status" id="form-status" hidden><strong id="status-title"></strong><small id="status-note" hidden></small></div>
+            </div>
+            <noscript><p class="status">Для отправки формы включите JavaScript или запишитесь по телефону <a class="text-link" href="tel:+78432004510">+7 (843) 200-45-10</a>.</p></noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="brand" href="#top"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>Ключ на 19</a>
+      <p class="requisites">ИП Соколов А.В. · ИНН 165500000000 · ОГРНИП 320169000000000<br>Реквизиты приведены для примера.</p>
+      <button type="button" class="policy-trigger" data-policy>Политика обработки персональных данных</button>
+    </div>
+  </footer>
+
+  <aside class="cookie" id="cookie-notice" aria-label="Уведомление о файлах cookie" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-cookie"/></svg>
+    <p><strong>Файлы cookie</strong>Сохраняем ваш выбор в браузере.</p>
+    <button type="button" class="button primary" id="accept-cookie">Принять</button>
+  </aside>
+
+  <dialog id="policy" aria-labelledby="policy-title">
+    <div class="dialog-head">
+      <h2 id="policy-title">Политика обработки персональных данных</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Закрыть политику" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div class="policy-copy">
+      <p><strong>Оператор:</strong> ИП Соколов А.В. (пример реквизитов: ИНН 165500000000, ОГРНИП 320169000000000), г. Казань, ул. Автодорожная, 18.</p>
+      <p><strong>Какие данные и зачем.</strong> При рабочем подключении формы имя, телефон, марка автомобиля и выбранная услуга используются, чтобы обработать заявку, связаться с вами и согласовать визит. В демонстрационном режиме форма эти данные не отправляет и не сохраняет.</p>
+      <p><strong>Согласие.</strong> Основание обработки данных заявки — ваше согласие. Вы даёте его, когда самостоятельно отмечаете чекбокс и отправляете форму. Без согласия можно записаться по телефону.</p>
+      <p><strong>Срок обработки и ваши права.</strong> Данные заявки обрабатываются до достижения цели обработки или отзыва согласия, если закон не требует иного. Для уточнения, удаления данных или отзыва согласия свяжитесь с оператором по телефону <a class="text-link" href="tel:+78432004510">+7 (843) 200-45-10</a>.</p>
+      <p><strong>Хранилище браузера.</strong> Кнопка «Принять» в уведомлении сохраняет только отметку о выборе в локальном хранилище. Очистить её можно в настройках браузера.</p>
+    </div>
+  </dialog>
+
+  <style>
+    .icon use {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+  <script>
+    (() => {
+      'use strict';
+      const policy = document.getElementById('policy');
+      document.querySelectorAll('[data-policy]').forEach(button => {
+        button.addEventListener('click', () => {
+          if (!policy.open) policy.showModal();
+        });
+      });
+      policy.addEventListener('click', event => {
+        if (event.target !== policy) return;
+        const box = policy.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) policy.close();
+      });
+
+      const cookie = document.getElementById('cookie-notice');
+      const cookieKey = 'klyuch19-cookie-choice-v1';
+      let accepted = false;
+      try { accepted = localStorage.getItem(cookieKey) === 'accepted'; } catch {}
+      cookie.hidden = accepted;
+      const sizeCookieSpace = () => {
+        document.documentElement.style.setProperty('--cookie-space', cookie.hidden ? '0px' : `${cookie.offsetHeight + 22}px`);
+      };
+      sizeCookieSpace();
+      if ('ResizeObserver' in window) new ResizeObserver(sizeCookieSpace).observe(cookie);
+      document.getElementById('accept-cookie').addEventListener('click', () => {
+        try { localStorage.setItem(cookieKey, 'accepted'); } catch {}
+        cookie.hidden = true;
+        sizeCookieSpace();
+      });
+
+      const form = document.getElementById('booking-form');
+      const phone = document.getElementById('phone');
+      const name = form.elements.namedItem('name');
+      const car = form.elements.namedItem('car');
+      const service = form.elements.namedItem('service');
+      const chosen = document.getElementById('chosen-service');
+      const submit = form.querySelector('[type="submit"]');
+      const status = document.getElementById('form-status');
+      const statusTitle = document.getElementById('status-title');
+      const statusNote = document.getElementById('status-note');
+
+      form.reset();
+      submit.disabled = false;
+      const selectService = value => {
+        service.value = value;
+        chosen.textContent = value ? `Вы выбрали: ${value}` : '';
+        chosen.hidden = !value;
+      };
+      document.querySelectorAll('[data-service]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          selectService(link.dataset.service);
+          status.hidden = true;
+        });
+      });
+
+      const formatPhone = digits => {
+        if (!digits.length) return '+7';
+        let formatted = `+7 (${digits.slice(0, 3)}`;
+        if (digits.length > 3) formatted += `) ${digits.slice(3, 6)}`;
+        if (digits.length > 6) formatted += `-${digits.slice(6, 8)}`;
+        if (digits.length > 8) formatted += `-${digits.slice(8, 10)}`;
+        return formatted;
+      };
+      phone.addEventListener('beforeinput', event => {
+        if (event.inputType !== 'deleteContentBackward') return;
+        const pos = phone.selectionStart;
+        if (!pos || pos !== phone.selectionEnd || pos <= 2) return;
+        let next = pos;
+        while (next > 2 && /\D/.test(phone.value[next - 1])) next--;
+        if (next !== pos) phone.setSelectionRange(next, pos);
+        if (next !== pos && next > 2) phone.setSelectionRange(next - 1, pos);
+      });
+      phone.addEventListener('input', () => {
+        const raw = phone.value;
+        const caret = phone.selectionStart ?? raw.length;
+        const digits = raw.replace(/\D/g, '');
+        const prefix = raw.trimStart().startsWith('+7') || (/^[78]/.test(digits) && (digits.length === 1 || digits.length >= 11));
+        const body = digits.slice(prefix ? 1 : 0).slice(0, 10);
+        const formatted = digits.length ? formatPhone(body) : '';
+        const count = raw.slice(0, caret).replace(/\D/g, '').length + (prefix ? 0 : 1);
+        phone.value = formatted;
+        phone.setCustomValidity('');
+        if (caret < raw.length && formatted) {
+          let seen = 0;
+          let index = 0;
+          while (index < formatted.length && seen < count) {
+            if (/\d/.test(formatted[index])) seen++;
+            index++;
+          }
+          const next = Math.max(2, index);
+          phone.setSelectionRange(next, next);
+        }
+      });
+      phone.addEventListener('blur', () => {
+        if (phone.value === '+7') phone.value = '';
+      });
+      [name, car].forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
+
+      const showStatus = (title, note = '', kind = '') => {
+        status.className = `status${kind ? ` ${kind}` : ''}`;
+        statusTitle.textContent = title;
+        statusNote.textContent = note;
+        statusNote.hidden = !note;
+        status.hidden = false;
+      };
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        status.hidden = true;
+        if (!name.value.trim()) {
+          name.setCustomValidity('Укажите имя.');
+          name.reportValidity();
+          return;
+        }
+        if (!car.value.trim()) {
+          car.setCustomValidity('Укажите марку автомобиля.');
+          car.reportValidity();
+          return;
+        }
+        const digits = phone.value.replace(/\D/g, '');
+        if (!/^7\d{10}$/.test(digits)) {
+          phone.setCustomValidity('Введите номер телефона полностью: +7 и ещё 10 цифр.');
+          phone.reportValidity();
+          return;
+        }
+        if (!form.elements.namedItem('consent').checked) {
+          form.elements.namedItem('consent').reportValidity();
+          return;
+        }
+        const endpoint = form.dataset.endpoint.trim();
+        submit.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        try {
+          if (endpoint) {
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: name.value.trim(),
+                phone: `+${digits}`,
+                car: car.value.trim(),
+                service: service.value || 'Диагностика ходовой',
+                consent: true
+              })
+            });
+            if (!response.ok) throw new Error('Ошибка отправки');
+          }
+          form.reset();
+          selectService('');
+          if (endpoint) {
+            showStatus('Заявка принята! Перезвоним в течение 10 минут');
+          } else {
+            showStatus('Демонстрация: «Заявка принята! Перезвоним в течение 10 минут»', 'Данные не отправлены. Для записи позвоните: +7 (843) 200-45-10.', 'demo');
+          }
+        } catch {
+          showStatus('Заявку не удалось отправить', 'Попробуйте ещё раз или позвоните: +7 (843) 200-45-10.', 'error');
+        } finally {
+          submit.disabled = false;
+          form.removeAttribute('aria-busy');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
