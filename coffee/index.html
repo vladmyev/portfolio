@@ -507,8 +507,8 @@ html{scroll-behavior:auto}
           </div>
           <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
             <svg class="check" viewBox="0 0 72 72" aria-hidden="true"><circle class="check-circle" cx="36" cy="36" r="33" fill="none" stroke="#C08552" stroke-width="3"/><path class="check-mark" d="M22 37l10 10 18-20" fill="none" stroke="#4A2E1D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <h4>Заявка отправлена!</h4>
-            <p>Спасибо! Мы свяжемся с вами, чтобы подтвердить бронь.</p>
+            <h4>Заявка принята!</h4>
+            <p>Это демо-режим для портфолио — на вашем рабочем сайте заявки будут мгновенно приходить в Telegram, MAX или на почту.</p>
             <button class="btn btn--ghost" type="button" id="resetBooking">Новая бронь</button>
           </div>
         </div>
@@ -831,36 +831,22 @@ html{scroll-behavior:auto}
       return;
     }
 
-    var botToken = '';
-    var chatId = '8136482536';
-    var message = 'Новая заявка на бронирование столика\nИмя: ' + name + '\nТелефон: ' + formatPhone(digits) + '\nСогласие на обработку ПД: да';
-
     submitBtn.disabled = true;
     submitBtn.classList.add('loading');
     submitLabel.textContent = 'Отправляем…';
-    try {
-      var response = await fetch('https://api.telegram.org/bot' + botToken + '/sendMessage', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({chat_id:chatId, text:message})
-      });
-      var result = await response.json();
-      if(!response.ok || !result.ok) throw new Error('Telegram API error');
+
+    setTimeout(function(){
       form.reset();
       clearError(nameInput);
       clearError(phone);
       consentField.classList.remove('invalid');
       bookingBody.hidden = true;
       formSuccess.hidden = false;
-      resetBooking.focus({preventScroll:true});
-    } catch(error) {
-      formError.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам: +7 (495) 120-38-64.';
-      formError.hidden = false;
-    } finally {
       submitBtn.disabled = false;
       submitBtn.classList.remove('loading');
       submitLabel.textContent = 'Забронировать столик';
-    }
+      resetBooking.focus({preventScroll:true});
+    }, 600);
   });
 
   resetBooking.addEventListener('click', function(){
