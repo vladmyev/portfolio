@@ -38,12 +38,28 @@
       overflow-x: hidden;
     }
 
-    body {
-      background-image:
-        radial-gradient(circle at 85% -8%, rgba(139, 92, 246, 0.22), transparent 46%),
-        radial-gradient(circle at 10% 15%, rgba(124, 58, 237, 0.10), transparent 42%);
+        body {
+      position: relative;
+      background-color: transparent;
+      isolation: isolate;
       padding-bottom: 104px;
     }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(139, 92, 246, 0.32) 0%, transparent 50%),
+        radial-gradient(circle at 12% 45%, rgba(109, 40, 217, 0.24) 0%, transparent 52%),
+        radial-gradient(circle at 80% 85%, rgba(124, 58, 237, 0.22) 0%, transparent 50%),
+        linear-gradient(160deg, #09080E 0%, #120D1D 50%, #09090D 100%);
+      filter: blur(28px);
+      transform: scale(1.1);
+    }
+
 
     .container {
       max-width: 520px;
@@ -158,7 +174,9 @@
 
     /* Карточки */
     .card {
-      background: var(--surface);
+            background: rgba(19, 21, 26, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
