@@ -782,7 +782,77 @@
       background: var(--accent);
       color: var(--accent-text);
     }
-  </style>
+  </style>     /* ===== Фиолетовый акцент + белый CTA ===== */
+    :root {
+      --purple: #8B5CF6;
+      --purple-light: #C4B5FD;
+      --purple-soft: rgba(139, 92, 246, 0.14);
+      --purple-border: rgba(139, 92, 246, 0.45);
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 85% -8%, rgba(139, 92, 246, 0.22), transparent 46%),
+        radial-gradient(circle at 10% 15%, rgba(124, 58, 237, 0.10), transparent 42%);
+    }
+
+    .avatar-wrap {
+      border-color: var(--purple-border);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.22);
+    }
+
+    .greeting {
+      color: var(--purple-light);
+    }
+
+    .badge.primary {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+      color: var(--purple-light);
+    }
+
+    .tab-btn.active {
+      background: var(--purple);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+    }
+
+    .service-card.selected {
+      border-color: var(--purple);
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.12) 0%, var(--surface) 100%);
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+    }
+
+    .service-card.selected .service-price {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple);
+    }
+
+    .selected-pill {
+      color: var(--purple-light);
+    }
+
+    .dot-ind.active {
+      background: var(--purple);
+    }
+
+    .exp-list li::before {
+      background: var(--purple);
+    }
+
+    /* Блок с фиолетовым свечением, но сама кнопка остаётся чисто белой */
+    .cta-box {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.16) 0%, var(--surface) 100%);
+      border-color: var(--purple-border);
+    }
+
+    .cta-btn {
+      background: #F4F5F7;
+      color: #0B0C0E;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.28);
+    }
+
 </head>
 <body>
   <main class="app">
