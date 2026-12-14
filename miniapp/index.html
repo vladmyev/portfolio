@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>Владислав · Сайты, визуал и маркетинг</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0B0C0E;
+      --surface: #14161A;
+      --surface-2: #1C1F26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.38);
+      --text: #F4F5F7;
+      --muted: #9499A6;
+      --accent: #F4F5F7;
+      --accent-text: #0B0C0E;
+      --accent-soft: rgba(255, 255, 255, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 14px 14px calc(32px + env(safe-area-inset-bottom));
+      background-image:
+        radial-gradient(circle at 85% -10%, rgba(255, 255, 255, 0.07), transparent 45%),
+        radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.03), transparent 40%);
+      background-repeat: no-repeat;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ===== Шапка профиля ===== */
+    .hero {
+      background: linear-gradient(180deg, #181B21 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 13px;
+    }
+
+    .avatar-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .avatar-fallback {
+      display: none;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .avatar-wrap.no-img img { display: none; }
+    .avatar-wrap.no-img .avatar-fallback { display: block; }
+
+    .hero-meta { min-width: 0; }
+
+    .greeting {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      margin-bottom: 2px;
+    }
+
+    .hero-name {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1.18;
+    }
+
+    .hero-role {
+      font-size: 13px;
+      color: #B4B9C5;
+      margin-top: 4px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #C7CBD6;
+      margin-bottom: 14px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #D5D8E0;
+    }
+
+    .badge.primary {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* ===== Вкладки ===== */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: rgba(20, 22, 26, 0.92);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel.active {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px 0;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .case-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: -6px;
+      padding: 0 2px;
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    /* ===== Карточки ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .service-card {
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.12s ease, background 0.18s ease;
+    }
+
+    .service-card:active { transform: scale(0.985); }
+
+    .service-card.selected {
+      border-color: rgba(255, 255, 255, 0.72);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, var(--surface) 100%);
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .service-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .service-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .service-card.selected .service-price {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .service-meta {
+      font-size: 12px;
+      color: #B4B9C5;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      color: #C7CBD6;
+    }
+
+    .selected-pill {
+      display: none;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .service-card.selected .selected-pill { display: block; }
+
+    /* ===== Портфолио: Сайты (скриншот + ссылка) ===== */
+    .sites-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .site-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .site-preview {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+      overflow: hidden;
+      position: relative;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .site-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .site-preview:active img { transform: scale(1.02); }
+
+    .site-preview-badge {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(11, 12, 14, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      backdrop-filter: blur(6px);
+    }
+
+    .site-preview.empty { display: none; }
+
+    .site-body {
+      padding: 15px 16px;
+    }
+
+    .site-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #D5D8E0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+    }
+
+    .site-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .site-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 13px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* ===== Карусель инфографики (5 слайдов) ===== */
+    .carousel-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .slide-card {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .slide-media {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .slide-media.missing img { display: none; }
+    .slide-media.missing .slide-placeholder { display: flex; }
+
+    .slide-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(11, 12, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .slide-zoom {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(11, 12, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F4F5F7;
+      backdrop-filter: blur(6px);
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-ind {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .dot-ind.active {
+      width: 20px;
+      background: var(--accent);
+    }
+
+    /* ===== Карусель видео (Reels / Shorts) ===== */
+    .reel-card {
+      flex: 0 0 74%;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reel-video-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #060708;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #060708;
+    }
+
+    .reel-info {
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .reel-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .reel-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ===== Обо мне и опыт («Котангенс») ===== */
+    .exp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .exp-company {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .exp-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #D5D8E0;
+      white-space: nowrap;
+    }
+
+    .exp-role {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 13.5px;
+      color: #C7CBD6;
+    }
+
+    .exp-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .term-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .term-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .term-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ===== Финальная кнопка перехода в профиль Telegram ===== */
+    .cta-box {
+      background: linear-gradient(180deg, #1B1E25 0%, var(--surface) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .cta-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cta-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .cta-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .cta-btn:active {
+      opacity: 0.88;
+      transform: scale(0.985);
+    }
+
+    .cta-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Полноэкранный просмотр слайдов инфографики ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 8, 10, 0.96);
+      backdrop-filter: blur(8px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-top {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lb-counter {
+      font-size: 14px;
+      font-weight: 600;
+      color: #F4F5F7;
+      background: rgba(20, 22, 26, 0.9);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .lb-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(20, 22, 26, 0.92);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .lb-nav {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      display: flex;
+      gap: 12px;
+    }
+
+    .lb-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(20, 22, 26, 0.92);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-btn:active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Шапка профиля -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="avatar-wrap" id="avatarWrap">
+          <img src="./avatar.webp" alt="Владислав" id="avatarImg" />
+          <span class="avatar-fallback">В</span>
+        </div>
+        <div class="hero-meta">
+          <div class="greeting" id="greetingText">Привет!</div>
+          <h1 class="hero-name">Владислав</h1>
+          <div class="hero-role">Сайты · Инфографика · Reels · Маркетинг</div>
+        </div>
+      </div>
+      <p class="hero-desc">
+        Работаю на стыке контента, визуала и маркетинга. Собираю быстрые сайты под ключ, оформляю карточки товаров, монтирую Reels и снимаю рутинную операционку.
+      </p>
+      <div class="badges">
+        <span class="badge primary">Открыт к задачам</span>
+        <span class="badge">Самозанятый · чек</span>
+        <span class="badge">Удалённо</span>
+      </div>
+    </section>
+
+    <!-- Вкладки -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="services" role="tab">Услуги</button>
+      <button class="tab-btn" data-tab="portfolio" role="tab">Портфолио</button>
+      <button class="tab-btn" data-tab="about" role="tab">Обо мне</button>
+    </nav>
+
+    <!-- ВКЛАДКА 1: УСЛУГИ -->
+    <section class="panel active" id="panel-services">
+      <p class="hint-text">Нажмите на услугу — она сразу подставится в сообщение для меня:</p>
+
+      <article class="card service-card" data-service="Сайт / лендинг под ключ">
+        <div class="service-top">
+          <h2 class="service-title">Сайты и лендинги под ключ</h2>
+          <span class="service-price">от 14 000 ₽</span>
+        </div>
+        <div class="service-meta">Срок: 3–5 дней · Без абонплаты конструкторов</div>
+        <p class="service-desc">
+          Структура, тексты, чистая быстрая вёрстка под телефон и ПК, заявки в Telegram / MAX, базовая техническая настройка и запуск на вашем домене.
+        </p>
+        <div class="selected-pill">✓ Выбрано для обсуждения</div>
+      </article>
+
+      <article class="card service-card" data-service="Инфографика и карточки (WB / Ozon)">
+        <div class="service-top">
+          <h2 class="service-title">Инфографика и карточки (WB / Ozon)</h2>
+          <span class="service-price">от 500 ₽ / слайд</span>
+        </div>
+        <div class="service-meta">За 5 слайдов — 2 200 ₽</div>
+        <p class="service-desc">
+          Продающий дизайн карточек товара в Figma с ИИ-генерацией визуала: чистая типографика, акценты на выгодах и единый стиль всей серии.
+        </p>
+        <div class="selected-pill">✓ Выбрано для обсуждения</div>
+      </article>
+
+      <article class="card service-card" data-service="Монтаж Reels / Shorts">
+        <div class="service-top">
+          <h2 class="service-title">Монтаж Reels / Shorts</h2>
+          <span class="service-price">от 1 000 ₽ / ролик</span>
+        </div>
+        <div class="service-meta">Пакет от 5 роликов — дешевле</div>
+        <p class="service-desc">
+          Динамичный монтаж вертикальных роликов в CapCut с упором на удержание внимания, живые титры и помощь со сценарием.
+        </p>
+        <div class="selected-pill">✓ Выбрано для обсуждения</div>
+      </article>
+
+      <article class="card service-card" data-service="Помощь в маркетинге и контенте">
+        <div class="service-top">
+          <h2 class="service-title">Помощь в маркетинге и контенте</h2>
+          <span class="service-price">По договорённости</span>
+        </div>
+        <div class="service-meta">Проектно или в команду на удалёнку</div>
+        <p class="service-desc">
+          Сценарии прогревов и цепочек в Telegram-бот, ТЗ и контроль UGC-креаторов, кросспостинг, мониторинг заявок и снятие рутинной операционки с руководителя.
+        </p>
+        <div class="selected-pill">✓ Выбрано для обсуждения</div>
+      </article>
+    </section>
+
+    <!-- ВКЛАДКА 2: ПОРТФОЛИО -->
+    <section class="panel" id="panel-portfolio">
+      <!-- 1. Сайты -->
+      <div class="section-head">
+        <h2 class="section-title">Сайты и лендинги</h2>
+        <span class="section-sub">2 живых примера</span>
+      </div>
+
+      <div class="sites-grid">
+        <article class="site-card">
+          <button type="button" class="site-preview external-link" data-url="https://vladmyev.github.io/portfolio/coffee/" aria-label="Открыть сайт кофейни Зерно">
+            <img src="./site-coffee.webp" alt="Скриншот сайта кофейни Зерно" loading="lazy" />
+            <span class="site-preview-badge">Открыть ↗</span>
+          </button>
+          <div class="site-body">
+            <span class="site-tag">Лендинг · Локальный бизнес</span>
+            <h3 class="site-title">«Зерно» — локальная кофейня</h3>
+            <p class="site-desc">Атмосферный сайт с меню, адаптацией под телефон, плавными анимациями и формой бронирования.</p>
+            <button type="button" class="btn-outline external-link" data-url="https://vladmyev.github.io/portfolio/coffee/">
+              Открыть сайт ↗
+            </button>
+          </div>
+        </article>
+
+        <article class="site-card">
+          <button type="button" class="site-preview external-link" data-url="https://vladmyev.github.io/portfolio/auto/" aria-label="Открыть сайт детейлинга Ключ на 19">
+            <img src="./site-auto.webp" alt="Скриншот сайта детейлинга Ключ на 19" loading="lazy" />
+            <span class="site-preview-badge">Открыть ↗</span>
+          </button>
+          <div class="site-body">
+            <span class="site-tag">Лендинг · Услуги</span>
+            <h3 class="site-title">«Ключ на 19» — детейлинг</h3>
+            <p class="site-desc">Строгий сайт услуг с удобным мобильным прайсом, блоком преимуществ и быстрым переходом к записи.</p>
+            <button type="button" class="btn-outline external-link" data-url="https://vladmyev.github.io/portfolio/auto/">
+              Открыть сайт ↗
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2. Карусель инфографики (5 слайдов без баннера) -->
+      <div class="carousel-block">
+        <div class="section-head">
+          <h2 class="section-title">Инфографика (WB / Ozon)</h2>
+          <span class="section-sub" id="infoCounter">1 / 5 · листайте</span>
+        </div>
+        <p class="case-note">LUMI LAB · 5 слайдов · ИИ-генерация контента · акцент на CTR</p>
+
+        <div class="carousel-track" id="infoTrack">
+          <div class="slide-card" data-slide="0">
+            <div class="slide-media">
+              <img src="./info-1.webp" alt="LUMI LAB — слайд 1" loading="lazy" />
+              <div class="slide-placeholder">Слайд 1<br><span>info-1.webp</span></div>
+              <span class="slide-num">1 / 5</span>
+              <span class="slide-zoom">Увеличить</span>
+            </div>
+          </div>
+          <div class="slide-card" data-slide="1">
+            <div class="slide-media">
+              <img src="./info-2.webp" alt="LUMI LAB — слайд 2" loading="lazy" />
+              <div class="slide-placeholder">Слайд 2<br><span>info-2.webp</span></div>
+              <span class="slide-num">2 / 5</span>
+              <span class="slide-zoom">Увеличить</span>
+            </div>
+          </div>
+          <div class="slide-card" data-slide="2">
+            <div class="slide-media">
+              <img src="./info-3.webp" alt="LUMI LAB — слайд 3" loading="lazy" />
+              <div class="slide-placeholder">Слайд 3<br><span>info-3.webp</span></div>
+              <span class="slide-num">3 / 5</span>
+              <span class="slide-zoom">Увеличить</span>
+            </div>
+          </div>
+          <div class="slide-card" data-slide="3">
+            <div class="slide-media">
+              <img src="./info-4.webp" alt="LUMI LAB — слайд 4" loading="lazy" />
+              <div class="slide-placeholder">Слайд 4<br><span>info-4.webp</span></div>
+              <span class="slide-num">4 / 5</span>
+              <span class="slide-zoom">Увеличить</span>
+            </div>
+          </div>
+          <div class="slide-card" data-slide="4">
+            <div class="slide-media">
+              <img src="./info-5.webp" alt="LUMI LAB — слайд 5" loading="lazy" />
+              <div class="slide-placeholder">Слайд 5<br><span>info-5.webp</span></div>
+              <span class="slide-num">5 / 5</span>
+              <span class="slide-zoom">Увеличить</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dots" id="infoDots">
+          <span class="dot-ind active"></span>
+          <span class="dot-ind"></span>
+          <span class="dot-ind"></span>
+          <span class="dot-ind"></span>
+          <span class="dot-ind"></span>
+        </div>
+      </div>
+
+      <!-- 3. Карусель смонтированных видео (Reels / Shorts) -->
+      <div class="carousel-block">
+        <div class="section-head">
+          <h2 class="section-title">Монтаж Reels / Shorts</h2>
+          <span class="section-sub">2 ролика · листайте</span>
+        </div>
+
+        <div class="carousel-track" id="reelsTrack">
+          <article class="reel-card">
+            <div class="reel-video-wrap">
+              <video controls playsinline webkit-playsinline preload="metadata" src="./reel-1.mp4#t=0.1"></video>
+            </div>
+            <div class="reel-info">
+              <div class="reel-title">Разговорный ролик с директором</div>
+              <div class="reel-meta">Школа «Котангенс» · монтаж в CapCut</div>
+            </div>
+          </article>
+
+          <article class="reel-card">
+            <div class="reel-video-wrap">
+              <video controls playsinline webkit-playsinline preload="metadata" src="./reel-2.mp4#t=0.1"></video>
+            </div>
+            <div class="reel-info">
+              <div class="reel-title">Разговорный ролик с преподавателем</div>
+              <div class="reel-meta">Школа «Котангенс» · сценарий и монтаж в CapCut</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ОБО МНЕ И ОПЫТ -->
+    <section class="panel" id="panel-about">
+      <article class="card">
+        <div class="exp-header">
+          <h2 class="exp-company">Школа «Котангенс»</h2>
+          <span class="exp-tag">Опыт работы</span>
+        </div>
+        <div class="exp-role">SMM-специалист / ассистент отдела маркетинга (маркетплейс знаний: репетиторы, психологи, логопеды)</div>
+        <ul class="exp-list">
+          <li>Писал сценарии для Reels / Shorts и монтировал ролики в CapCut с акцентом на динамику и удержание.</li>
+          <li>Собирал сценарии прогревов для Stories и цепочки сообщений в Telegram-бот под запись на урок.</li>
+          <li>Ставил ТЗ UGC-креаторам, контролировал сроки и принимал готовые материалы.</li>
+          <li>Вёл регулярный кросспостинг контента через PostMyPost.</li>
+          <li>Мониторил заявки с Яндекс Директа (связка с Tilda), с помощью ИИ проанализировал просадку лидов и расширил минус-слова — помог подрастить поток заявок.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2 class="section-title" style="margin-bottom: 10px;">Формат сотрудничества</h2>
+        <div class="terms-grid">
+          <div class="term-item">
+            <div class="term-label">Оформление</div>
+            <div class="term-val">Самозанятый (договор и чек)</div>
+          </div>
+          <div class="term-item">
+            <div class="term-label">Формат</div>
+            <div class="term-val">Удалённо, на связи в Telegram</div>
+          </div>
+          <div class="term-item">
+            <div class="term-label">Инструменты</div>
+            <div class="term-val">Figma, CapCut, HTML/CSS/JS, ИИ</div>
+          </div>
+          <div class="term-item">
+            <div class="term-label">Подход</div>
+            <div class="term-val">Быстрый старт и фокус на результат</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Финальная кнопка перехода в профиль Telegram -->
+    <section class="cta-box">
+      <h2 class="cta-title">Обсудим вашу задачу?</h2>
+      <p class="cta-sub">Без анкет и форм — напишите сразу в личные сообщения в Telegram.</p>
+      <button type="button" class="cta-btn" id="contactBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span id="contactBtnText">Написать Владиславу в Telegram</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Полноэкранный просмотр слайдов инфографики -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <span class="lb-counter" id="lbCounter">1 / 5</span>
+      <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+    </div>
+    <img class="lb-img" id="lbImg" alt="Инфографика LUMI LAB" />
+    <div class="lb-nav">
+      <button type="button" class="lb-btn" id="lbPrev">← Назад</button>
+      <button type="button" class="lb-btn" id="lbNext">Вперёд →</button>
+    </div>
+  </div>
+
+  <script>
+    const TG_USERNAME = 'vladmyev';
+    const INFO_SLIDES = [
+      './info-1.webp',
+      './info-2.webp',
+      './info-3.webp',
+      './info-4.webp',
+      './info-5.webp'
+    ];
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let selectedService = '';
+
+    function haptic(kind) {
+      if (!tg || !tg.HapticFeedback) return;
+      try {
+        if (kind === 'select') tg.HapticFeedback.selectionChanged();
+        else tg.HapticFeedback.impactOccurred('light');
+      } catch (e) {}
+    }
+
+    // Инициализация Telegram Mini App (строгий монохром)
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      try {
+        tg.setHeaderColor('#0B0C0E');
+        tg.setBackgroundColor('#0B0C0E');
+      } catch (e) {}
+
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user && user.first_name) {
+        document.getElementById('greetingText').textContent = `Привет, ${user.first_name}!`;
+      }
+
+      if (tg.initData && tg.MainButton) {
+        tg.MainButton.setParams({
+          text: 'Написать Владиславу в Telegram',
+          color: '#F4F5F7',
+          text_color: '#0B0C0E'
+        });
+        tg.MainButton.onClick(openProfile);
+        tg.MainButton.show();
+      }
+    }
+
+    // Запасной вариант, если фото ещё не загружено
+    document.getElementById('avatarImg').addEventListener('error', () => {
+      document.getElementById('avatarWrap').classList.add('no-img');
+    });
+
+    // Скрываем блок скриншота сайта, если файл ещё не добавлен
+    document.querySelectorAll('.site-preview img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.parentElement.classList.add('empty');
+      });
+    });
+
+    // Заглушка, если слайд инфографики ещё не загружен
+    document.querySelectorAll('.slide-media img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.parentElement.classList.add('missing');
+      });
+    });
+
+    // Переход в профиль Telegram
+    function openProfile() {
+      haptic('tap');
+      const message = selectedService
+        ? `Привет, Владислав! Интересует услуга «${selectedService}». Расскажите по условиям и срокам?`
+        : 'Привет, Владислав! Пишу из вашего мини-приложения, хочу обсудить задачу.';
+      const url = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(message)}`;
+
+      if (tg && typeof tg.openTelegramLink === 'function') {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank', 'noopener');
+      }
+    }
+
+    function updateCta() {
+      const label = selectedService
+        ? `Обсудить: ${selectedService}`
+        : 'Написать Владиславу в Telegram';
+      document.getElementById('contactBtnText').textContent = label;
+      if (tg && tg.MainButton && tg.initData) {
+        tg.MainButton.setText(label);
+      }
+    }
+
+    document.getElementById('contactBtn').addEventListener('click', openProfile);
+
+    // Вкладки (при уходе с «Портфолио» ставим видео на паузу)
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    const videos = document.querySelectorAll('#reelsTrack video');
+
+    function pauseAllVideos(exceptVideo) {
+      videos.forEach((v) => {
+        if (v !== exceptVideo && !v.paused) v.pause();
+      });
+    }
+
+    videos.forEach((v) => {
+      v.addEventListener('play', () => pauseAllVideos(v));
+    });
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic('select');
+        const target = btn.dataset.tab;
+        if (target !== 'portfolio') pauseAllVideos(null);
+        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.id === `panel-${target}`));
+      });
+    });
+
+    // Выбор услуги
+    const serviceCards = document.querySelectorAll('.service-card');
+    serviceCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        haptic('select');
+        const name = card.dataset.service;
+        if (selectedService === name) {
+          selectedService = '';
+          card.classList.remove('selected');
+        } else {
+          selectedService = name;
+          serviceCards.forEach((c) => c.classList.toggle('selected', c === card));
+        }
+        updateCta();
+      });
+    });
+
+    // Внешние ссылки на сайты (работают и по клику на скрин, и по кнопке)
+    document.querySelectorAll('.external-link').forEach((el) => {
+      el.addEventListener('click', () => {
+        haptic('tap');
+        const url = el.dataset.url;
+        if (tg && typeof tg.openLink === 'function') {
+          tg.openLink(url);
+        } else {
+          window.open(url, '_blank', 'noopener');
+        }
+      });
+    });
+
+    // Индикаторы карусели инфографики
+    const infoTrack = document.getElementById('infoTrack');
+    const infoDots = document.querySelectorAll('#infoDots .dot-ind');
+    const infoCounter = document.getElementById('infoCounter');
+    const slideCards = document.querySelectorAll('#infoTrack .slide-card');
+
+    infoTrack.addEventListener('scroll', () => {
+      const cardWidth = slideCards[0] ? slideCards[0].offsetWidth + 10 : 1;
+      const idx = Math.max(0, Math.min(INFO_SLIDES.length - 1, Math.round(infoTrack.scrollLeft / cardWidth)));
+      infoDots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      infoCounter.textContent = `${idx + 1} / ${INFO_SLIDES.length} · листайте`;
+    }, { passive: true });
+
+    // Полноэкранный просмотр слайдов (с поддержкой свайпа на телефоне)
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCounter = document.getElementById('lbCounter');
+    let lbIndex = 0;
+    let touchStartX = 0;
+
+    function openLightbox(index) {
+      lbIndex = (index + INFO_SLIDES.length) % INFO_SLIDES.length;
+      lbImg.src = INFO_SLIDES[lbIndex];
+      lbCounter.textContent = `${lbIndex + 1} / ${INFO_SLIDES.length}`;
+      lightbox.classList.add('open');
+      haptic('tap');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    slideCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (card.querySelector('.slide-media').classList.contains('missing')) return;
+        openLightbox(Number(card.dataset.slide));
+      });
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIndex + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        openLightbox(diff < 0 ? lbIndex + 1 : lbIndex - 1);
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+    });
+  </script>
+</body>
+</html>
